@@ -1,0 +1,25 @@
+Exemplos prontos do ARA 475 Azulejo (rode a partir da raiz do repo):
+
+# texto / URL em blocos no terminal
+./bin/ara475 gerar "https://exemplo.br/azulejo"
+
+# o mesmo, em SVG e PNG
+./bin/ara475 gerar --formato svg --saida qr.svg "https://exemplo.br/azulejo"
+./bin/ara475 gerar --formato png --escala 12 --saida qr.png "https://exemplo.br/azulejo"
+
+# Wi-Fi (senha com ; escapado automaticamente)
+./bin/ara475 gerar --tipo wifi --ssid "Casa;Azul:5G" --senha "azulejo;2026"
+
+# Pix copia-e-cola de R$ 42,50
+./bin/ara475 gerar --tipo pix \
+  --chave 123e4567-e89b-12d3-a456-426655440000 \
+  --nome "Fulano de Tal" --cidade "Brasília" --valor 42.50 --txid AZULEJO475
+
+# contato vCard, correção alta (H) para imprimir pequeno
+./bin/ara475 gerar --tipo vcard --nivel H \
+  --nome "Maria do Carmo Silva" --telefone "+55 11 98765-4321" \
+  --email maria@exemplo.br --empresa "Cerâmica Azul, Lda." \
+  --cargo "Mestra azulejista" --cidade "São Paulo"
+
+# parede de azulejos no navegador (só nesta máquina)
+./bin/ara475 serve
