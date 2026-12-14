@@ -1,0 +1,23 @@
+name: ARA 475 Azulejo CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Vet e testes
+        run: |
+          go vet ./...
+          go test ./... -count=1 -v
+      - name: Demo determinística
+        run: |
+          chmod +x bin/ara475
+          ./bin/ara475 demo
+          ./bin/ara475 gerar --tipo pix --chave maria@exemplo.br --nome Maria --cidade "São Paulo" --valor 10 --formato json > /dev/null
+      - name: Gráfico byte a byte
+        run: |
+          ./bin/ara475 grafico /tmp/ara475-grafico.svg
+          diff assets/grafico.svg /tmp/ara475-grafico.svg
